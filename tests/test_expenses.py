@@ -18,6 +18,15 @@ def test_create_get_and_delete_expense(client: TestClient) -> None:
     assert client.get(f"/expenses/{expense_id}").status_code == 404
 
 
+def test_list_filters_by_category(client: TestClient) -> None:
+    client.post("/expenses", json={"description": "Pide", "amount": 180, "category": "food"})
+    client.post("/expenses", json={"description": "Ferry", "amount": 40, "category": "transport"})
+
+    food = client.get("/expenses", params={"category": "food"}).json()
+    assert [expense["description"] for expense in food] == ["Pide"]
+    assert len(client.get("/expenses").json()) == 2
+
+
 def test_total_sums_all_expenses(client: TestClient) -> None:
     for description, amount in [("Groceries", 12.5), ("Bus card", 7.25), ("Cinema", 30)]:
         client.post("/expenses", json={"description": description, "amount": amount})

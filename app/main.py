@@ -27,8 +27,11 @@ def save_expense(data: ExpenseIn) -> Expense:
     return expense
 
 
-def list_expenses() -> list[Expense]:
-    return list(_expenses.values())
+def list_expenses(category: str | None = None) -> list[Expense]:
+    expenses = list(_expenses.values())
+    if category is not None:
+        expenses = [expense for expense in expenses if expense.category == category]
+    return expenses
 
 
 def get_expense(expense_id: int) -> Expense | None:
@@ -40,8 +43,8 @@ def delete_expense(expense_id: int) -> bool:
 
 
 @app.get("/expenses")
-def read_expenses() -> list[Expense]:
-    return list_expenses()
+def read_expenses(category: str | None = None) -> list[Expense]:
+    return list_expenses(category)
 
 
 @app.post("/expenses", status_code=status.HTTP_201_CREATED)
