@@ -16,3 +16,10 @@ def test_create_get_and_delete_expense(client: TestClient) -> None:
 
     assert client.delete(f"/expenses/{expense_id}").status_code == 204
     assert client.get(f"/expenses/{expense_id}").status_code == 404
+
+
+def test_total_sums_all_expenses(client: TestClient) -> None:
+    for description, amount in [("Groceries", 12.5), ("Bus card", 7.25), ("Cinema", 30)]:
+        client.post("/expenses", json={"description": description, "amount": amount})
+
+    assert client.get("/expenses/total").json() == {"count": 3, "total": 49.75}

@@ -9,3 +9,8 @@ class ExpenseIn(BaseModel):
 
 class Expense(ExpenseIn):
     id: int
+
+
+class ExpenseTotal(BaseModel):
+    count: int
+    total: float

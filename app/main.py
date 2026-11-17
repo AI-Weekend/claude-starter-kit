@@ -3,7 +3,7 @@ import logging
 
 from fastapi import FastAPI, HTTPException, status
 
-from app.models import Expense, ExpenseIn
+from app.models import Expense, ExpenseIn, ExpenseTotal
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +49,13 @@ def create_expense(data: ExpenseIn) -> Expense:
     expense = save_expense(data)
     logger.info("created expense %s", expense.id)
     return expense
+
+
+@app.get("/expenses/total")
+def read_total() -> ExpenseTotal:
+    expenses = list_expenses()
+    total = sum(expense.amount for expense in expenses)
+    return ExpenseTotal(count=len(expenses), total=round(total, 2))
 
 
 @app.get("/expenses/{expense_id}")
