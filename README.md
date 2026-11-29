@@ -39,9 +39,10 @@ Uygulamada **bilerek bırakılmış** kusurlar var. Bunlar alıştırmaların ko
   kırmızı. `uv run pytest -q` → `1 failed, 5 passed`.
 - Storage fonksiyonları `app/main.py` içinde. `app/storage.py`'ye taşımak refactor alıştırması.
 
-> **Not (`add-mcp-servers-and-skill` branch'i):** Bu branch'te `/health` eklendi ve
-> `/expenses/total` hatası düzeltildi. `uv run pytest -q` → `8 passed`. Alıştırmaları
-> baştan yapmak için `main`'den başlayın. Storage refactor'u hâlâ açık.
+> **Not (bu fork):** Burada `/health` eklendi ve `/expenses/total` hatası düzeltildi.
+> `uv run pytest -q` → `8 passed`. Alıştırmaları baştan yapmak için orijinal repodan
+> başlayın: [AI-Weekend/claude-starter-kit](https://github.com/AI-Weekend/claude-starter-kit).
+> Storage refactor'u hâlâ açık.
 
 ### Gereksinimler
 
@@ -127,9 +128,10 @@ The app has **deliberate** warts. The exercises are about them:
 - The storage functions live in `app/main.py`. Moving them to `app/storage.py` is the refactor
   exercise.
 
-> **Note (`add-mcp-servers-and-skill` branch):** this branch already adds `/health` and fixes
-> `/expenses/total`, so `uv run pytest -q` → `8 passed`. Start from `main` to do those exercises
-> from scratch. The storage refactor is still open.
+> **Note (this fork):** `/health` is already added and `/expenses/total` is fixed here, so
+> `uv run pytest -q` → `8 passed`. To do those exercises from scratch, start from the original
+> repo: [AI-Weekend/claude-starter-kit](https://github.com/AI-Weekend/claude-starter-kit).
+> The storage refactor is still open.
 
 ### Prerequisites
 
