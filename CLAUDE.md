@@ -1,17 +1,22 @@
 # CLAUDE.md — expense-api
 
 ## Stack
-Python 3.12 · FastAPI · in-memory store · pytest · uv.
+Node 20 · TypeScript · Express · Zod · in-memory store · node:test · npm.
+
+Scripts and dependencies: @package.json
 
 ## Conventions
-- Type-hint everything. Run `ruff check` first.
-- Tests live in `tests/`; one file per module.
-- No `print` in lib code — use `logging`.
+- No `any`. Run `npm run lint` and `npm run typecheck` before you finish.
+- Relative imports keep the `.ts` extension; use `import type` for types.
+- No `console` in `app/` or `mcp/` — use `app/logger.ts`.
 
 ## Commands
-- Run:   `uv run uvicorn app.main:app --reload`
-- Test:  `uv run pytest -q`
-- Lint:  `uv run ruff check .`
+- Run:       `npm run dev`
+- Test:      `npm test`
+- Lint:      `npm run lint`
+- Typecheck: `npm run typecheck`
 
 ## Do not touch
-- `.env`, `uv.lock` (use `uv add`), `.claude/hooks/`.
+- `.env`
+- `package-lock.json` by hand (use `npm install <pkg>`).
+- `.claude/hooks/`, unless the user explicitly asks you to change a hook.

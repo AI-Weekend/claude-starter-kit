@@ -1,0 +1,8 @@
+[
+  { "id": 1, "date": "2026-10-02", "description": "Team lunch", "amount": 1850, "category": "food" },
+  { "id": 2, "date": "2026-10-09", "description": "Airport taxi", "amount": 720, "category": "transport" },
+  { "id": 3, "date": "2026-10-21", "description": "Keyboard", "amount": 3400, "category": "equipment" },
+  { "id": 4, "date": "2026-11-04", "description": "Client dinner", "amount": 4200, "category": "food" },
+  { "id": 5, "date": "2026-11-12", "description": "Train ticket", "amount": 640, "category": "transport" },
+  { "id": 6, "date": "2026-11-18", "description": "Monitor", "amount": 8900, "category": "equipment" }
+]

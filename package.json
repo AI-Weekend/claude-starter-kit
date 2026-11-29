@@ -1,0 +1,30 @@
+{
+  "name": "expense-api",
+  "version": "0.1.0",
+  "description": "A tiny Express expense tracker — the sample app of the AI Weekend 201 Claude Code starter kit.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch app/server.ts",
+    "test": "node --test \"tests/*.test.ts\"",
+    "test:hooks": "node --test \"tests/hooks/*.test.ts\"",
+    "test:mcp": "node --test \"tests/mcp/*.test.ts\"",
+    "lint": "eslint .",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

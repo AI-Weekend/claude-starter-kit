@@ -1,13 +1,26 @@
 {
+  "permissions": {
+    "allow": ["Bash(npm test)", "Bash(npm run lint)", "Bash(npm run typecheck)"]
+  },
   "hooks": {
     "PreToolUse": [{
       "matcher": "Edit|Write|Bash",
       "hooks": [{ "type": "command", "command":
-        "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-secrets.sh" }]
+        "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-files.mjs" }]
     }],
     "Stop": [{
       "hooks": [{ "type": "command", "command":
-        "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify-on-stop.sh" }]
+        "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify-on-stop.mjs" }]
+    }],
+    "SubagentStart": [{
+      "matcher": "planner|implementer|reviewer",
+      "hooks": [{ "type": "command", "command":
+        "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/share-decisions.mjs" }]
+    }],
+    "SubagentStop": [{
+      "matcher": "planner|implementer|reviewer",
+      "hooks": [{ "type": "command", "command":
+        "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/record-decision.mjs" }]
     }]
   }
 }
