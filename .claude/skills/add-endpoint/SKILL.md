@@ -16,8 +16,6 @@ description: Use when the user asks to add a new API endpoint or route to expens
    - Log with `logger.info(...)`, never `print`.
 3. **Storage stays behind functions.** Call `save_expense` / `list_expenses` /
    `get_expense` / `delete_expense`. Don't touch `_expenses` from a route.
-4. **Test it** in `tests/test_expenses.py` with the `client` fixture (it resets
+4. **Test it** in `tests/test_main.py` with the `client` fixture (it resets
    storage). Cover the happy path plus one error case (404 or 422).
-5. **Verify:** `uv run ruff check .` then `uv run pytest -q`.
-   `test_total_sums_all_expenses` is already red on purpose (Session 04 bug).
-   Don't fix it unless asked.
+5. **Verify:** `uv run ruff check .` then `uv run pytest -q`. All tests should pass.
