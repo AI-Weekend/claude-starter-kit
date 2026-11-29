@@ -3,13 +3,11 @@ import logging
 
 from fastapi import FastAPI, HTTPException, status
 
-from app.models import Expense, ExpenseIn, ExpenseTotal
+from app.models import Expense, ExpenseIn, ExpenseTotal, HealthStatus
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="expense-api", version="0.1.0")
-
-# TODO: add a /health endpoint — the load balancer has nothing to probe yet.
 
 _expenses: dict[int, Expense] = {}
 _ids = itertools.count(1)
@@ -42,6 +40,12 @@ def delete_expense(expense_id: int) -> bool:
     return _expenses.pop(expense_id, None) is not None
 
 
+@app.get("/health")
+def health() -> HealthStatus:
+    """Liveness probe for the load balancer."""
+    return HealthStatus()
+
+
 @app.get("/expenses")
 def read_expenses(category: str | None = None) -> list[Expense]:
     return list_expenses(category)
@@ -57,10 +61,7 @@ def create_expense(data: ExpenseIn) -> Expense:
 @app.get("/expenses/total")
 def read_total() -> ExpenseTotal:
     expenses = list_expenses()
-    total = 0.0
-    # FIXME: drops the last expense on /total
-    for i in range(len(expenses) - 1):
-        total += expenses[i].amount
+    total = sum(expense.amount for expense in expenses)
     return ExpenseTotal(count=len(expenses), total=round(total, 2))
 
 

@@ -1,6 +1,16 @@
 from fastapi.testclient import TestClient
 
 
+def test_health_returns_ok(client: TestClient) -> None:
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_health_rejects_post(client: TestClient) -> None:
+    assert client.post("/health").status_code == 405
+
+
 def test_create_get_and_delete_expense(client: TestClient) -> None:
     created = client.post("/expenses", json={"description": "Simit", "amount": 15})
     assert created.status_code == 201
