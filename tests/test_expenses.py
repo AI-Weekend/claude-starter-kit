@@ -32,3 +32,16 @@ def test_total_sums_all_expenses(client: TestClient) -> None:
         client.post("/expenses", json={"description": description, "amount": amount})
 
     assert client.get("/expenses/total").json() == {"count": 3, "total": 49.75}
+
+
+def test_infinite_amount_is_rejected(client: TestClient) -> None:
+    for raw_amount in ("1e400", "Infinity"):
+        response = client.post(
+            "/expenses",
+            content=f'{{"description": "Overflow", "amount": {raw_amount}}}',
+            headers={"content-type": "application/json"},
+        )
+        assert response.status_code == 422
+        assert response.json()["detail"][0]["type"] == "finite_number"
+
+    assert client.get("/expenses").json() == []

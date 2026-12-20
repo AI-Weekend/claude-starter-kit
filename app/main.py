@@ -1,13 +1,34 @@
 import itertools
 import logging
+import math
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from app.models import Expense, ExpenseIn, ExpenseTotal
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="expense-api", version="0.1.0")
+
+
+def _json_safe(value: object) -> object:
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    return value
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Same 422 body as FastAPI's default, but an echoed inf/nan input can't crash it into a 500."""
+    errors = [
+        {**error, "input": _json_safe(error["input"])} if "input" in error else error
+        for error in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": jsonable_encoder(errors)})
+
 
 # TODO: add a /health endpoint — the load balancer has nothing to probe yet.
 
