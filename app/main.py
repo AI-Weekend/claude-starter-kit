@@ -9,8 +9,6 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="expense-api", version="0.1.0")
 
-# TODO: add a /health endpoint — the load balancer has nothing to probe yet.
-
 _expenses: dict[int, Expense] = {}
 _ids = itertools.count(1)
 
@@ -40,6 +38,12 @@ def get_expense(expense_id: int) -> Expense | None:
 
 def delete_expense(expense_id: int) -> bool:
     return _expenses.pop(expense_id, None) is not None
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    """Liveness probe for the load balancer."""
+    return {"status": "ok"}
 
 
 @app.get("/expenses")

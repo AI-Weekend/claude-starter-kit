@@ -32,3 +32,9 @@ def test_total_sums_all_expenses(client: TestClient) -> None:
         client.post("/expenses", json={"description": description, "amount": amount})
 
     assert client.get("/expenses/total").json() == {"count": 3, "total": 49.75}
+
+
+def test_health_returns_ok(client: TestClient) -> None:
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
