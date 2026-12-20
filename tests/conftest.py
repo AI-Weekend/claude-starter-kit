@@ -1,7 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app, reset_storage
+from app.main import app
+from app.storage import reset_storage
 
 
 @pytest.fixture
