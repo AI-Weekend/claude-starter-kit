@@ -16,3 +16,9 @@ def test_description_must_not_be_empty() -> None:
 
 def test_category_defaults_to_other() -> None:
     assert ExpenseIn(description="Bus ticket", amount=20).category == "other"
+
+
+@pytest.mark.parametrize("amount", [float("inf"), float("nan")])
+def test_amount_must_be_finite(amount: float) -> None:
+    with pytest.raises(ValidationError):
+        ExpenseIn(description="Overflow", amount=amount)
